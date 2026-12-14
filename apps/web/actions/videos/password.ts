@@ -13,6 +13,10 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { setVerifiedPasswordCookie } from "@/lib/password-cookie";
 
+const WRONG_PASSWORD_MESSAGE = "That password isn't right. Try again.";
+const VERIFY_FAILED_MESSAGE =
+	"We couldn't check the password. Try again later.";
+
 export async function setVideoPassword(
 	videoId: Video.VideoId,
 	password: string,
@@ -89,14 +93,14 @@ export async function verifyVideoPassword(
 ) {
 	try {
 		if (!videoId || typeof password !== "string")
-			return { success: false, error: "Failed to verify password" };
+			return { success: false, error: VERIFY_FAILED_MESSAGE };
 
 		const [video] = await db()
 			.select()
 			.from(videos)
 			.where(eq(videos.id, videoId));
 
-		if (!video) return { success: false, error: "Failed to verify password" };
+		if (!video) return { success: false, error: VERIFY_FAILED_MESSAGE };
 
 		const spacePasswords = await db()
 			.select({ password: spaces.password })
@@ -119,9 +123,9 @@ export async function verifyVideoPassword(
 
 		// Wrong passwords and links whose password was since removed are expected
 		// outcomes — return without logging so console.error stays signal.
-		return { success: false, error: "Failed to verify password" };
+		return { success: false, error: WRONG_PASSWORD_MESSAGE };
 	} catch (error) {
 		console.error("Error verifying video password:", error);
-		return { success: false, error: "Failed to verify password" };
+		return { success: false, error: VERIFY_FAILED_MESSAGE };
 	}
 }

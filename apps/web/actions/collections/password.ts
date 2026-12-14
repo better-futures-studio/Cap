@@ -8,6 +8,10 @@ import { headers } from "next/headers";
 import { setVerifiedPasswordCookie } from "@/lib/password-cookie";
 import { getPublicCollectionPasswordHash } from "@/lib/public-collections";
 
+const WRONG_PASSWORD_MESSAGE = "That password isn't right. Try again.";
+const VERIFY_FAILED_MESSAGE =
+	"We couldn't check the password. Try again later.";
+
 const COLLECTION_PASSWORD_RATE_LIMIT_ID = "rl_collection_password";
 
 /** Per-IP throttle so the public action isn't an open brute-force oracle. */
@@ -41,7 +45,7 @@ export async function verifyCollectionPassword(
 ) {
 	try {
 		if (!collectionId || typeof password !== "string") {
-			return { success: false, error: "Failed to verify password" };
+			return { success: false, error: VERIFY_FAILED_MESSAGE };
 		}
 
 		if (await isRateLimited()) {
@@ -59,7 +63,7 @@ export async function verifyCollectionPassword(
 			? await verifyPlainPassword(passwordHash, password)
 			: false;
 		if (!passwordHash || !valid) {
-			return { success: false, error: "Failed to verify password" };
+			return { success: false, error: WRONG_PASSWORD_MESSAGE };
 		}
 
 		await setVerifiedPasswordCookie(passwordHash);
@@ -68,6 +72,6 @@ export async function verifyCollectionPassword(
 		return { success: true, value: "Password verified" };
 	} catch (error) {
 		console.error("Error verifying collection password:", error);
-		return { success: false, error: "Failed to verify password" };
+		return { success: false, error: VERIFY_FAILED_MESSAGE };
 	}
 }

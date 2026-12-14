@@ -56,7 +56,7 @@ export default defineRailway(() => {
 			WEB_URL,
 			NEXTAUTH_URL: WEB_URL,
 			NEXTAUTH_SECRET: "<openssl rand -hex 24>",
-			DATABASE_ENCRYPTION_KEY: "<openssl rand -hex 16>",
+			DATABASE_ENCRYPTION_KEY: "<openssl rand -hex 32>",
 			DATABASE_URL: ref(MySQL, "MYSQL_URL"),
 			WORKFLOW_POSTGRES_URL: ref(Postgres, "DATABASE_URL"),
 			WORKFLOW_WORKER_EXTERNAL: "true",

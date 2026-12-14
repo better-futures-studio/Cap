@@ -41,10 +41,12 @@ Cap Web service after the first apply (see step 4).
 Copy `.railway/railway.ts` from this directory unless it is already the one
 you are using, and fill in every placeholder:
 
-- `<openssl rand -hex 32>` (two of these, for `MEDIA_SERVER_WEBHOOK_SECRET`
-  and `CRON_SECRET`) and `<openssl rand -hex 24>` / `<openssl rand -hex 16>`
-  (`NEXTAUTH_SECRET`, `DATABASE_ENCRYPTION_KEY`) — generate each with
-  `openssl rand -hex <N>`, do not reuse Boca Pro's.
+- `<openssl rand -hex 32>` (three of these, for `MEDIA_SERVER_WEBHOOK_SECRET`,
+  `CRON_SECRET` and `DATABASE_ENCRYPTION_KEY`) and `<openssl rand -hex 24>`
+  (`NEXTAUTH_SECRET`) — generate each with `openssl rand -hex <N>`, do not
+  reuse Boca Pro's. `DATABASE_ENCRYPTION_KEY` must be exactly 64 hex
+  characters: a shorter key breaks share passwords and anything else that
+  encrypts values.
 - `<your-domain>` — the company's domain, used for `WEB_URL`,
   `NEXTAUTH_URL`, `CAP_ALLOWED_SIGNUP_DOMAINS`, and `RESEND_FROM_DOMAIN`.
 - `<Company>` — the company name, used in `RECALL_BOT_NAME`.
